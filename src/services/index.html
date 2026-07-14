@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEP Country</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rye&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #f5e6c8;
+            --wood: #5c3d2e;
+            --wood-dark: #3d2817;
+            --rust: #b85c38;
+            --rust-dark: #8b3a1f;
+            --sage: #6b7c5c;
+            --denim: #3d5a73;
+            --sunset: #e8a87c;
+            --text: #2c1810;
+            --muted: #7a5c44;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Lora', serif;
+            background:
+                linear-gradient(180deg, #f0c987 0%, #e8a87c 35%, #c9d8b6 65%, #8fbc6a 100%);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        .bg-pattern {
+            position: fixed;
+            inset: 0;
+            opacity: 0.06;
+            background-image: repeating-linear-gradient(
+                45deg,
+                var(--wood) 0,
+                var(--wood) 2px,
+                transparent 2px,
+                transparent 12px
+            );
+            pointer-events: none;
+        }
+
+        .sun {
+            position: fixed;
+            top: 8%;
+            right: 12%;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #ffe9a0 30%, #f0c060 70%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 540px;
+            z-index: 1;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #f9edd5 0%, var(--cream) 50%, #e8d4a8 100%);
+            border: 4px solid var(--wood);
+            border-radius: 4px;
+            padding: 2.5rem 2rem 2rem;
+            box-shadow:
+                0 8px 0 var(--wood-dark),
+                0 16px 40px rgba(60, 40, 20, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5);
+            animation: fadeUp 0.6s ease;
+            position: relative;
+        }
+
+        .card::before,
+        .card::after {
+            content: '★';
+            position: absolute;
+            top: 1rem;
+            font-size: 1.2rem;
+            color: var(--rust);
+            opacity: 0.6;
+        }
+
+        .card::before { left: 1rem; }
+        .card::after { right: 1rem; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .badge {
+            display: inline-block;
+            font-family: 'Rye', serif;
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--sage);
+            background: rgba(107, 124, 92, 0.15);
+            border: 1px dashed var(--sage);
+            padding: 0.3rem 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-family: 'Rye', serif;
+            font-size: 2.2rem;
+            color: var(--wood-dark);
+            text-shadow: 2px 2px 0 rgba(184, 92, 56, 0.2);
+            margin-bottom: 0.4rem;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-style: italic;
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px dotted var(--rust);
+            padding-bottom: 1rem;
+        }
+
+        .search-group {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-wrap {
+            flex: 1;
+            position: relative;
+        }
+
+        .input-wrap::before {
+            content: '🤠';
+            position: absolute;
+            left: 0.85rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1rem;
+            pointer-events: none;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.85rem 1rem 0.85rem 2.6rem;
+            background: #fff9ee;
+            border: 2px solid var(--wood);
+            border-radius: 4px;
+            color: var(--text);
+            font-family: 'Lora', serif;
+            font-size: 1.05rem;
+            outline: none;
+            box-shadow: inset 0 2px 6px rgba(60, 40, 20, 0.1);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        input::placeholder {
+            color: #b09070;
+            font-style: italic;
+        }
+
+        input:focus {
+            border-color: var(--rust);
+            box-shadow: inset 0 2px 6px rgba(60, 40, 20, 0.1), 0 0 0 3px rgba(184, 92, 56, 0.2);
+        }
+
+        button {
+            padding: 0.85rem 1.4rem;
+            background: linear-gradient(180deg, var(--rust) 0%, var(--rust-dark) 100%);
+            border: 2px solid var(--wood-dark);
+            border-radius: 4px;
+            color: var(--cream);
+            font-family: 'Rye', serif;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            box-shadow: 0 4px 0 var(--wood-dark);
+            transition: transform 0.15s, box-shadow 0.15s;
+            white-space: nowrap;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 var(--wood-dark);
+        }
+
+        button:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 var(--wood-dark);
+        }
+
+        #resultado {
+            min-height: 60px;
+            transition: opacity 0.3s;
+        }
+
+        #resultado.loading {
+            color: var(--rust-dark);
+            font-family: 'Rye', serif;
+            font-size: 0.9rem;
+            font-style: italic;
+            text-align: center;
+            padding: 1rem;
+            animation: sway 1.5s ease-in-out infinite;
+        }
+
+        @keyframes sway {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        #resultado.error {
+            color: var(--rust-dark);
+            font-size: 0.95rem;
+            padding: 0.85rem 1rem;
+            background: rgba(184, 92, 56, 0.1);
+            border: 2px dashed var(--rust);
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .result-grid {
+            display: grid;
+            gap: 0.65rem;
+            animation: fadeUp 0.4s ease;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+            padding: 0.75rem 1rem;
+            background: rgba(255, 249, 238, 0.8);
+            border: 1px solid rgba(92, 61, 46, 0.25);
+            border-radius: 4px;
+            border-left: 4px solid var(--rust);
+        }
+
+        .result-label {
+            font-family: 'Rye', serif;
+            font-size: 0.7rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--sage);
+            flex-shrink: 0;
+        }
+
+        .result-value {
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: right;
+            color: var(--wood-dark);
+        }
+
+        .divider {
+            text-align: center;
+            margin: 1.5rem 0 0;
+            color: var(--muted);
+            font-size: 0.85rem;
+            letter-spacing: 0.2em;
+        }
+
+        .footer {
+            margin-top: 0.5rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--muted);
+            font-style: italic;
+        }
+
+        .rope {
+            height: 6px;
+            margin-bottom: 1.5rem;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--wood) 0px,
+                var(--wood) 8px,
+                var(--cream) 8px,
+                var(--cream) 16px
+            );
+            border-radius: 2px;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+    <div class="sun"></div>
+
+    <div class="container">
+        <div class="card">
+            <div class="badge">Howdy, partner!</div>
+            <h1>CEP Country</h1>
+            <p class="subtitle">Encontre qualquer endereço na estrada do Brasil</p>
+
+            <div class="rope"></div>
+
+            <div class="search-group">
+                <div class="input-wrap">
+                    <input type="text" id="cep" placeholder="Digite o CEP, parceiro..." maxlength="9">
+                </div>
+                <button type="button" id="buscar">Buscar</button>
+            </div>
+
+            <div id="resultado"></div>
+
+            <p class="divider">✦ ✦ ✦</p>
+            <p class="footer">Feito com amor no sertão // localhost:3000</p>
+        </div>
+    </div>
+
+    <script>
+        const input = document.getElementById('cep');
+        const botao = document.getElementById('buscar');
+        const resultado = document.getElementById('resultado');
+        const API_URL = 'http://localhost:3000';
+
+        input.addEventListener('input', (e) => {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 5) {
+                value = value.slice(0, 5) + '-' + value.slice(5, 8);
+            }
+            e.target.value = value;
+        });
+
+        function renderResult(data) {
+            const fields = [
+                { label: 'CEP', value: data.cep },
+                { label: 'Logradouro', value: data.logradouro },
+                { label: 'Bairro', value: data.bairro },
+                { label: 'Cidade', value: data.cidade },
+                { label: 'Estado', value: data.uf },
+            ];
+
+            resultado.className = '';
+            resultado.innerHTML = `
+                <div class="result-grid">
+                    ${fields.map(f => `
+                        <div class="result-item">
+                            <span class="result-label">${f.label}</span>
+                            <span class="result-value">${f.value || '—'}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function showError(msg) {
+            resultado.className = 'error';
+            resultado.textContent = msg;
+        }
+
+        function showLoading() {
+            resultado.className = 'loading';
+            resultado.textContent = 'Cavalgando até o endereço...';
+        }
+
+        async function buscarCep() {
+            const cep = input.value.replace(/\D/g, '');
+
+            if (cep.length !== 8) {
+                showError('CEP deve ter 8 dígitos, parceiro.');
+                return;
+            }
+
+            showLoading();
+
+            try {
+                const response = await fetch(`${API_URL}/cep/${cep}`);
+                const data = await response.json();
+
+                if (!response.ok) {
+                    showError(data.erro);
+                    return;
+                }
+
+                renderResult(data);
+            } catch {
+                showError('Não consegui chegar na API. Tenta de novo.');
+            }
+        }
+
+        botao.addEventListener('click', buscarCep);
+        input.addEventListener('keyup', (event) => {
+            if (event.key === 'Enter') buscarCep();
+        });
+    </script>
+</body>
+</html>
